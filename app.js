@@ -1,0 +1,4 @@
+const demoProducts=[];
+function renderProducts(){const q=(document.getElementById('search')?.value||'').toLowerCase();const rows=document.getElementById('productRows');const empty=document.getElementById('emptyState');const filtered=demoProducts.filter(p=>(p.title+p.id+p.sku).toLowerCase().includes(q));rows.innerHTML=filtered.map(p=>`<tr><td><input type="checkbox"></td><td><b>${p.title}</b><small>${p.id}</small></td><td><span class="tag">${p.status}</span></td><td>${p.price}</td><td>${p.stock}</td><td>${p.updated}</td><td>•••</td></tr>`).join('');empty.style.display=filtered.length?'none':'block';}
+let toastTimer;function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
+renderProducts();

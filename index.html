@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado MX · TikTok Shop 商品工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">T</div><div><strong>Mercado MX</strong><span>TikTok Shop 商品台</span></div></div>
+      <div class="market-pill"><span class="flag">🇲🇽</span><div><b>墨西哥市场</b><small>Local seller · MX</small></div><span class="chevron">⌄</span></div>
+      <nav>
+        <a class="nav-item active" href="#dashboard"><span>▦</span>商品概览</a>
+        <a class="nav-item" href="#products"><span>◫</span>商品目录</a>
+        <a class="nav-item" href="#sync"><span>↻</span>同步任务</a>
+        <a class="nav-item" href="#settings"><span>⚙</span>连接设置</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection"><span class="status-dot"></span><div><b>演示模式</b><small>等待店铺连接</small></div></div><div class="user"><div class="avatar">MX</div><div><b>你的工作区</b><small>管理员</small></div><span>•••</span></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumbs">商品工作台 <span>/</span> 墨西哥本地卖家</div><div class="top-actions"><button class="icon-btn">?</button><button class="icon-btn">⌘</button><button class="profile">你的工作区 <span>⌄</span></button></div></header>
+      <section class="content" id="dashboard">
+        <div class="hero"><div><div class="eyebrow">MEXICO · LOCAL SELLER</div><h1>商品概览</h1><p>集中查看你的 TikTok Shop 墨西哥店铺商品。连接店铺后，这里会展示实时数据。</p></div><button class="primary" onclick="showToast('店铺连接流程将在下一阶段接入')"><span>＋</span> 连接店铺</button></div>
+        <div class="notice"><div class="notice-icon">i</div><div><b>当前为框架演示</b><p>数据传输和 TikTok Shop 授权将在后续接入。现在可以先体验商品目录、筛选和同步任务的工作流。</p></div><button onclick="this.parentElement.remove()">×</button></div>
+        <div class="metrics"><div class="metric-card"><div class="metric-label">商品总数 <span class="help">?</span></div><strong>—</strong><small>连接店铺后显示</small></div><div class="metric-card"><div class="metric-label">在售商品</div><strong>—</strong><small>等待数据同步</small></div><div class="metric-card"><div class="metric-label">需要关注</div><strong>—</strong><small>审核或库存异常</small></div><div class="metric-card"><div class="metric-label">最近同步</div><strong class="muted-value">未连接</strong><small>尚未运行同步</small></div></div>
+        <div class="section-head"><div><h2>商品目录</h2><p>展示店铺商品的核心信息与状态</p></div><div class="section-actions"><button class="secondary" onclick="showToast('导入功能将在店铺连接后开放')">导入数据</button><button class="secondary" onclick="showToast('请先连接店铺')">同步商品 ↻</button></div></div>
+        <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="搜索商品名称、商品 ID 或 SKU" oninput="renderProducts()" /></div><select id="status" onchange="renderProducts()"><option value="all">全部状态</option><option value="active">在售</option><option value="draft">草稿</option><option value="review">审核中</option></select><select><option>全部分类</option><option>Moda</option><option>Belleza</option><option>Hogar</option></select><button class="filter-btn">☷ 筛选</button></div>
+        <div class="table-card"><table><thead><tr><th class="check"><input type="checkbox" /></th><th>商品</th><th>状态</th><th>价格</th><th>库存</th><th>更新时间</th><th></th></tr></thead><tbody id="productRows"></tbody></table><div class="empty-state" id="emptyState"><div class="empty-icon">▱</div><h3>还没有商品数据</h3><p>连接你的墨西哥 TikTok Shop 店铺后，商品会自动出现在这里。</p><button class="primary" onclick="showToast('店铺连接流程将在下一阶段接入')">连接店铺</button></div><div class="table-footer"><span>显示 0 个商品</span><span>—</span></div></div>
+        <div class="lower-grid"><div class="panel" id="sync"><div class="panel-head"><div><h2>同步任务</h2><p>商品数据同步记录</p></div><span class="tag gray">未连接</span></div><div class="sync-empty"><div class="sync-icon">↻</div><b>暂无同步任务</b><span>连接店铺后可开始同步</span></div></div><div class="panel" id="settings"><div class="panel-head"><div><h2>连接设置</h2><p>为你的工作区连接 TikTok Shop</p></div><span class="tag orange">待配置</span></div><div class="setting-row"><div class="setting-symbol">🇲🇽</div><div><b>墨西哥本地店铺</b><span>API scope · seller.product.basic</span></div><button class="outline" onclick="showToast('即将跳转到授权流程')">配置连接</button></div></div></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
